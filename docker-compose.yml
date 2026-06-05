@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: alte
+      POSTGRES_PASSWORD: alte
+      POSTGRES_DB: alte
+    ports:
+      - "5432:5432"
+    volumes:
+      - alte_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alte"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  alte_pgdata:
